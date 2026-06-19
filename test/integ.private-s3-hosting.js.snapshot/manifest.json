@@ -1,5 +1,5 @@
 {
-  "version": "36.0.0",
+  "version": "53.0.0",
   "artifacts": {
     "IntegTestStack.assets": {
       "type": "cdk:asset-manifest",
@@ -18,7 +18,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6afd45304d71e9e17e6524f6faa70db2f9a09fb9f43d3bab61e248d93cf144d8.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6513bf92fb0956821d0313fd1bd3234f3ce60b48832572d0406f90650f9b7392.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -34,10 +34,47 @@
         "IntegTestStack.assets"
       ],
       "metadata": {
+        "/IntegTestStack/PrivateS3Hosting/Vpc": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "maxAzs": "*",
+              "natGateways": "*"
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingVpcEED45DD1"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/PublicSubnet1": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/PublicSubnet1/Subnet": [
@@ -64,6 +101,34 @@
             "data": "PrivateS3HostingVpcPublicSubnet1DefaultRouteB9E816F1"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/PublicSubnet2": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/PublicSubnet2/Subnet": [
           {
             "type": "aws:cdk:logicalId",
@@ -88,6 +153,30 @@
             "data": "PrivateS3HostingVpcPublicSubnet2DefaultRoute76024F2F"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/IsolatedSubnet1": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/IsolatedSubnet1/Subnet": [
           {
             "type": "aws:cdk:logicalId",
@@ -104,6 +193,30 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingVpcIsolatedSubnet1RouteTableAssociation0DE3AF38"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/IsolatedSubnet2": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/IsolatedSubnet2/Subnet": [
@@ -136,16 +249,80 @@
             "data": "PrivateS3HostingVpcVPCGW5A598D28"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/RestrictDefaultSecurityGroupCustomResource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/RestrictDefaultSecurityGroupCustomResource/Default": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingVpcRestrictDefaultSecurityGroupCustomResourceE52C51DC"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Vpc/S3GatewayEndpoint": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*",
+              "service": {
+                "name": "*"
+              }
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Vpc/S3GatewayEndpoint/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingVpcS3GatewayEndpointD90D9E82"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "service": {
+                "privateDnsDefault": true,
+                "name": "*",
+                "port": "*"
+              },
+              "vpc": "*"
+            }
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/SecurityGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                "*",
+                {},
+                "*",
+                true
+              ]
+            }
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/SecurityGroup/Resource": [
@@ -166,10 +343,55 @@
             "data": "PrivateS3HostingS3InterfaceEndpoint0A39FF9C"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0": [
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0/Provider": [
           {
-            "type": "aws:cdk:warning",
-            "data": "installLatestAwsSdk was not specified, and defaults to true. You probably do not want this. Set the global context flag '@aws-cdk/customresources:installLatestAwsSdkDefault' to false to switch this behavior off project-wide, or set the property explicitly to true if you know you need to call APIs that are not in Lambda's built-in SDK version. [ack: @aws-cdk/custom-resources:installLatestAwsSdkNotSpecified]"
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "uuid": "*",
+              "lambdaPurpose": "*",
+              "memorySize": "*",
+              "timeout": "*",
+              "role": "*",
+              "logGroup": "*",
+              "functionName": "*",
+              "vpc": "*",
+              "vpcSubnets": "*",
+              "code": "*",
+              "handler": "*",
+              "runtime": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMetadata": [
+                "*",
+                true
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMetadata": [
+                "*",
+                "*"
+              ]
+            }
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0/Resource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0/Resource/Default": [
@@ -178,16 +400,93 @@
             "data": "PrivateS3HostingS3InterfaceEndpointGetEndpointIp00619AB5F"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0/CustomResourcePolicy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "statements": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp0/CustomResourcePolicy/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingS3InterfaceEndpointGetEndpointIp0CustomResourcePolicy3D2F5595"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1": [
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1/Provider": [
           {
-            "type": "aws:cdk:warning",
-            "data": "installLatestAwsSdk was not specified, and defaults to true. You probably do not want this. Set the global context flag '@aws-cdk/customresources:installLatestAwsSdkDefault' to false to switch this behavior off project-wide, or set the property explicitly to true if you know you need to call APIs that are not in Lambda's built-in SDK version. [ack: @aws-cdk/custom-resources:installLatestAwsSdkNotSpecified]"
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "uuid": "*",
+              "lambdaPurpose": "*",
+              "memorySize": "*",
+              "timeout": "*",
+              "role": "*",
+              "logGroup": "*",
+              "functionName": "*",
+              "vpc": "*",
+              "vpcSubnets": "*",
+              "code": "*",
+              "handler": "*",
+              "runtime": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMetadata": [
+                "*",
+                true
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMetadata": [
+                "*",
+                "*"
+              ]
+            }
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1/Resource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1/Resource/Default": [
@@ -196,10 +495,52 @@
             "data": "PrivateS3HostingS3InterfaceEndpointGetEndpointIp185C6C791"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1/CustomResourcePolicy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "statements": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/S3InterfaceEndpoint/GetEndpointIp1/CustomResourcePolicy/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingS3InterfaceEndpointGetEndpointIp1CustomResourcePolicy8FA4D692"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/Bucket": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "removalPolicy": "destroy",
+              "autoDeleteObjects": true,
+              "bucketName": "*"
+            }
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/Resource": [
@@ -208,10 +549,24 @@
             "data": "PrivateS3HostingBucket30B1B338"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Bucket/Policy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "bucket": "*"
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/Policy/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingBucketPolicy65E317FE"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/Bucket/AutoDeleteObjectsCustomResource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/AutoDeleteObjectsCustomResource/Default": [
@@ -220,10 +575,67 @@
             "data": "PrivateS3HostingBucketAutoDeleteObjectsCustomResource7897F342"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Alb": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Alb/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingAlb021A4BED"
+          }
+        ],
+        "/IntegTestStack/PrivateS3Hosting/Alb/SecurityGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*",
+              "description": "*",
+              "allowAllOutbound": false
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addEgressRule": [
+                "*",
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                "*",
+                {},
+                "*",
+                true
+              ]
+            }
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Alb/SecurityGroup/Resource": [
@@ -244,6 +656,24 @@
             "data": "PrivateS3HostingAlbSecurityGroupfromIntegTestStackCloudShellSg53A0367680F062C9FD"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/Alb/Listener": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/Alb/Listener/Resource": [
           {
             "type": "aws:cdk:logicalId",
@@ -262,16 +692,66 @@
             "data": "PrivateS3HostingAlbListenerTargetGroup38693E12"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/HostedZone": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "zoneName": "*",
+              "vpc": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "zoneName": "*",
+              "vpc": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/HostedZone/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingHostedZone3CFF459C"
           }
         ],
+        "/IntegTestStack/PrivateS3Hosting/AliasRecord": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "zone": "*",
+              "target": "*",
+              "recordName": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "zone": "*",
+              "target": "*",
+              "recordName": "*"
+            }
+          }
+        ],
         "/IntegTestStack/PrivateS3Hosting/AliasRecord/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "PrivateS3HostingAliasRecord8AC38807"
+          }
+        ],
+        "/IntegTestStack/LatestNodeRuntimeMap": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LatestNodeRuntimeMap"
+          }
+        ],
+        "/IntegTestStack/Custom::VpcRestrictDefaultSGCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
           }
         ],
         "/IntegTestStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role": [
@@ -286,6 +766,77 @@
             "data": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E"
           }
         ],
+        "/IntegTestStack/AWS679f53fac002430cb0da5b7982bd2287": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "memorySize": "*",
+              "timeout": "*",
+              "role": "*",
+              "logGroup": "*",
+              "functionName": "*",
+              "vpc": "*",
+              "vpcSubnets": "*",
+              "code": "*",
+              "handler": "*",
+              "runtime": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:is-custom-resource-handler-singleton",
+            "data": true
+          },
+          {
+            "type": "aws:cdk:is-custom-resource-handler-runtime-family",
+            "data": 0
+          },
+          {
+            "type": "aws:cdk:is-custom-resource-handler-singleton",
+            "data": true
+          },
+          {
+            "type": "aws:cdk:is-custom-resource-handler-runtime-family",
+            "data": 0
+          }
+        ],
+        "/IntegTestStack/AWS679f53fac002430cb0da5b7982bd2287/ServiceRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "assumedBy": {
+                "principalAccount": "*",
+                "assumeRoleAction": "*"
+              },
+              "managedPolicies": [
+                {
+                  "managedPolicyArn": "*"
+                }
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "/IntegTestStack/AWS679f53fac002430cb0da5b7982bd2287/ServiceRole/ImportServiceRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
         "/IntegTestStack/AWS679f53fac002430cb0da5b7982bd2287/ServiceRole/Resource": [
           {
             "type": "aws:cdk:logicalId",
@@ -296,6 +847,12 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "AWS679f53fac002430cb0da5b7982bd22872D164C4C"
+          }
+        ],
+        "/IntegTestStack/Custom::S3AutoDeleteObjectsCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
           }
         ],
         "/IntegTestStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
@@ -312,6 +869,23 @@
         ],
         "/IntegTestStack/CloudShellSg": [
           {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addEgressRule": [
+                "*",
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
             "type": "aws:cdk:warning",
             "data": "Ignoring Egress rule since 'allowAllOutbound' is set to true; To add customized rules, set allowAllOutbound=false on the SecurityGroup [ack: @aws-cdk/aws-ec2:ipv4IgnoreEgressRule]"
           }
@@ -320,6 +894,12 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "CloudShellSg676A0AA8"
+          }
+        ],
+        "/IntegTestStack/AWSCDKCfnUtilsProviderCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
           }
         ],
         "/IntegTestStack/AWSCDKCfnUtilsProviderCustomResourceProvider/Role": [
@@ -334,10 +914,24 @@
             "data": "AWSCDKCfnUtilsProviderCustomResourceProviderHandlerCF82AA57"
           }
         ],
-        "/IntegTestStack/CdkJsonStringify1/Default": [
+        "/IntegTestStack/CdkJsonStringifyFnGetAttPrivateS3HostingS3InterfaceEndpoint0A39FF9CNetworkInterfaceIdsAAE4D396": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
+        "/IntegTestStack/CdkJsonStringifyFnGetAttPrivateS3HostingS3InterfaceEndpoint0A39FF9CNetworkInterfaceIdsAAE4D396/Default": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "CdkJsonStringify1"
+            "data": "CdkJsonStringifyFnGetAttPrivateS3HostingS3InterfaceEndpoint0A39FF9CNetworkInterfaceIdsAAE4D396"
           }
         ],
         "/IntegTestStack/BootstrapVersion": [
@@ -350,6 +944,15 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "CheckBootstrapVersion"
+          }
+        ],
+        "CdkJsonStringify1": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CdkJsonStringify1",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
+            ]
           }
         ]
       },
@@ -409,5 +1012,6 @@
         "file": "tree.json"
       }
     }
-  }
+  },
+  "minimumCliVersion": "2.1125.0"
 }

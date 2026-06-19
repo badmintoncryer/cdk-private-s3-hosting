@@ -2,7 +2,7 @@ import { awscdk } from 'projen';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Kazuho CryerShinozuka',
   authorAddress: 'malaysia.cryer@gmail.com',
-  cdkVersion: '2.130.0',
+  cdkVersion: '2.198.0',
   defaultReleaseBranch: 'main',
   jsiiVersion: '~5.5.0',
   name: 'cdk-private-s3-hosting',
@@ -13,8 +13,8 @@ const project = new awscdk.AwsCdkConstructLibrary({
   deps: [],
   description: 'CDK Construct for a private frontend hosting S3 bucket',
   devDeps: [
-    '@aws-cdk/integ-runner@2.130.0-alpha.0',
-    '@aws-cdk/integ-tests-alpha@2.130.0-alpha.0',
+    '@aws-cdk/integ-runner@2.198.0',
+    '@aws-cdk/integ-tests-alpha@2.198.0-alpha.0',
   ],
   releaseToNpm: true,
   packageName: 'cdk-private-s3-hosting',
