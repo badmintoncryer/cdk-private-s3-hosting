@@ -909,8 +909,8 @@
       "UrlRewriteConfig": {
        "Rewrites": [
         {
-         "Regex": "^(.*)/$",
-         "Replace": "$1/index.html"
+         "Regex": "^([^?]*)/(\\?.*)?$",
+         "Replace": "$1/index.html$2"
         }
        ]
       }

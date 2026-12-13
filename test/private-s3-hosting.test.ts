@@ -36,7 +36,7 @@ test('listener rule rewrites the path and the host header', () => {
     Transforms: [
       {
         Type: 'url-rewrite',
-        UrlRewriteConfig: { Rewrites: [{ Regex: '^(.*)/$', Replace: '$1/index.html' }] },
+        UrlRewriteConfig: { Rewrites: [{ Regex: '^([^?]*)/(\\?.*)?$', Replace: '$1/index.html$2' }] },
       },
       {
         Type: 'host-header-rewrite',

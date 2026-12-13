@@ -18,7 +18,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/26e8283141185716726cdaacb636b38614f32b9c8e7e6fea9784378f0ecbf40b.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/734f4a91216606af6c33186f7777c4ff9f36438334d283662ca421af2697ae4f.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -545,10 +545,7 @@
         "/IntegTestStack/PrivateS3Hosting/Bucket/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingBucket30B1B338",
-            "trace": [
-              "!!DESTRUCTIVE_CHANGES: WILL_REPLACE"
-            ]
+            "data": "PrivateS3HostingBucket30B1B338"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/Policy": [
@@ -562,10 +559,7 @@
         "/IntegTestStack/PrivateS3Hosting/Bucket/Policy/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingBucketPolicy65E317FE",
-            "trace": [
-              "!!DESTRUCTIVE_CHANGES: WILL_REPLACE"
-            ]
+            "data": "PrivateS3HostingBucketPolicy65E317FE"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/AutoDeleteObjectsCustomResource": [
@@ -937,24 +931,6 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "CheckBootstrapVersion"
-          }
-        ],
-        "PrivateS3HostingAlbListenerRedirectRuleF008D581": [
-          {
-            "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerRedirectRuleF008D581",
-            "trace": [
-              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
-            ]
-          }
-        ],
-        "PrivateS3HostingAlbListenerTargetGroup38693E12": [
-          {
-            "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerTargetGroup38693E12",
-            "trace": [
-              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
-            ]
           }
         ]
       },

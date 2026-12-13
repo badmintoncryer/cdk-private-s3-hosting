@@ -121,7 +121,7 @@ After deploying the stack, you can access the website using the `domainName` you
 </html>
 ```
 
-**Note**: Requests to paths that end with `/` are served from `index.html` in that directory (for example, `/docs/` returns `/docs/index.html`). The ALB rewrites the path internally, so the URL in the browser stays the same and no redirect happens.
+**Note**: Requests to paths that end with `/` are served from `index.html` in that directory (for example, `/docs/` and `/docs/?lang=ja` return `/docs/index.html`). The ALB rewrites the path internally, so the URL in the browser stays the same and no redirect happens.
 
 **Note**: I also recommend to use [deploy-time-build](https://github.com/tmokmss/deploy-time-build) to build the frontend assets while deploying the stack.
 

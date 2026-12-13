@@ -181,9 +181,10 @@ export class PrivateS3Hosting extends Construct {
     (rule.node.defaultChild as elbv2.CfnListenerRule).addPropertyOverride('Transforms', [
       {
         // Serve `index.html` for directory paths without changing the URL in the browser.
+        // The regex sees the query string too, so keep it after `index.html`.
         Type: 'url-rewrite',
         UrlRewriteConfig: {
-          Rewrites: [{ Regex: '^(.*)/$', Replace: '$1/index.html' }],
+          Rewrites: [{ Regex: '^([^?]*)/(\\?.*)?$', Replace: '$1/index.html$2' }],
         },
       },
       {
