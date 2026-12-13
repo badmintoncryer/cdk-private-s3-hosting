@@ -18,7 +18,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6513bf92fb0956821d0313fd1bd3234f3ce60b48832572d0406f90650f9b7392.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/734f4a91216606af6c33186f7777c4ff9f36438334d283662ca421af2697ae4f.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -538,8 +538,7 @@
             "type": "aws:cdk:analytics:construct",
             "data": {
               "removalPolicy": "destroy",
-              "autoDeleteObjects": true,
-              "bucketName": "*"
+              "autoDeleteObjects": true
             }
           }
         ],
@@ -660,18 +659,6 @@
           {
             "type": "aws:cdk:analytics:construct",
             "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Alb/Listener/Resource": [
@@ -680,16 +667,16 @@
             "data": "PrivateS3HostingAlbListenerA1E8A46E"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/Alb/Listener/RedirectRule/Resource": [
+        "/IntegTestStack/PrivateS3Hosting/TargetGroup/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerRedirectRuleF008D581"
+            "data": "PrivateS3HostingTargetGroup2F339415"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/Alb/Listener/TargetGroup/Resource": [
+        "/IntegTestStack/PrivateS3Hosting/ForwardToS3Rule/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerTargetGroup38693E12"
+            "data": "PrivateS3HostingForwardToS3Rule1234B88E"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/HostedZone": [
@@ -944,15 +931,6 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "CheckBootstrapVersion"
-          }
-        ],
-        "CdkJsonStringify1": [
-          {
-            "type": "aws:cdk:logicalId",
-            "data": "CdkJsonStringify1",
-            "trace": [
-              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
-            ]
           }
         ]
       },

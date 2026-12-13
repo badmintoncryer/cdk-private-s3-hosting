@@ -16,24 +16,23 @@ export interface PrivateS3HostingProps {
   /**
    * The domain name for the website
    *
-   * S3 bucket name will be created with `domainName`.
-   *
    * If `enablePrivateDns` is enabled,
-   * a private hosted zone also will be created for the `domainName`
-   * and an A record has been created from `domainName` to the ALB DNS name.".
+   * a private hosted zone will be created for the `domainName`
+   * and an A record will be created from `domainName` to the ALB DNS name.
    *
-   * If `subDomein` is provided, these names will be `${subDomain}.${domainName}`.
+   * If `subDomain` is provided, the record name will be `${subDomain}.${domainName}`.
+   *
+   * The domain name is not used as the S3 bucket name.
+   * The ALB rewrites the Host header to the bucket's regional domain name,
+   * so the bucket can have any name.
    */
   readonly domainName: string;
 
   /**
    * The sub domain for the website
    *
-   * S3 bucket name will be created with `${subDomain}.{domainName}`.
-   *
    * If `enablePrivateDns` is enabled,
-   * a private hosted zone also will be created for the `domainName`
-   * and an A record has been created from `${subDomain}.${domainName}` to the ALB DNS name.".
+   * an A record will be created from `${subDomain}.${domainName}` to the ALB DNS name.
    *
    * @default - no sub domain
    */
@@ -49,7 +48,7 @@ export interface PrivateS3HostingProps {
   /**
    * Enable private DNS for the website
    *
-   * By eneabling this, a private hosted zone will be created for the domain name
+   * By enabling this, a private hosted zone will be created for the domain name
    * and an alias record will be created for the ALB
    *
    * You can access to the alb by the `http(s)://<domainName>` from the VPC
@@ -61,9 +60,12 @@ export interface PrivateS3HostingProps {
   /**
    * The properties for the S3 bucket
    *
-   * @default - use default properties
+   * Set `bucketName` here if you need a specific bucket name.
+   * The bucket name no longer has to match the domain name.
+   *
+   * @default - use default properties with a generated bucket name
    */
-  readonly bucketProps: s3.BucketProps;
+  readonly bucketProps?: s3.BucketProps;
 
   /**
    * Whether the ALB is internet facing
@@ -96,6 +98,16 @@ export class PrivateS3Hosting extends Construct {
   public readonly alb: elbv2.ApplicationLoadBalancer;
 
   /**
+   * The ALB listener
+   */
+  public readonly listener: elbv2.ApplicationListener;
+
+  /**
+   * The target group that points to the S3 interface endpoint
+   */
+  public readonly targetGroup: elbv2.ApplicationTargetGroup;
+
+  /**
    * The VPC
    */
   public readonly vpc: ec2.IVpc;
@@ -121,12 +133,7 @@ export class PrivateS3Hosting extends Construct {
       vpc: this.vpc,
     });
 
-    const bucketName = props.subDomain ? `${props.subDomain}.${props.domainName}` : props.domainName;
-
-    this.bucket = new s3.Bucket(this, 'Bucket', {
-      ...props.bucketProps,
-      bucketName,
-    });
+    this.bucket = new s3.Bucket(this, 'Bucket', props.bucketProps);
     this.bucket.addToResourcePolicy(new iam.PolicyStatement({
       actions: ['s3:GetObject'],
       resources: [this.bucket.bucketArn, this.bucket.arnForObjects('*')],
@@ -144,29 +151,50 @@ export class PrivateS3Hosting extends Construct {
     });
 
     const isTls = !!props.certificate;
-    const listener = this.alb.addListener('Listener', {
+    this.listener = this.alb.addListener('Listener', {
       port: isTls ? 443 : 80,
       protocol: isTls ? elbv2.ApplicationProtocol.HTTPS : elbv2.ApplicationProtocol.HTTP,
-      certificates: isTls ? [props!.certificate!] : undefined,
+      certificates: isTls ? [props.certificate!] : undefined,
+      // Rule transforms can't be attached to the default action,
+      // so every request is handled by the rule below.
+      defaultAction: elbv2.ListenerAction.fixedResponse(404),
     });
-    listener.addAction('Redirect', {
-      priority: 1,
-      action: elbv2.ListenerAction.redirect({
-        protocol: isTls ? elbv2.ApplicationProtocol.HTTPS : elbv2.ApplicationProtocol.HTTP,
-        port: isTls ? '443' : '80',
-        path: '/#{path}index.html',
-      }),
-      conditions: [
-        elbv2.ListenerCondition.pathPatterns(['*/']),
-      ],
-    });
-    listener.addTargets('Target', {
+
+    this.targetGroup = new elbv2.ApplicationTargetGroup(this, 'TargetGroup', {
+      vpc: this.vpc,
       port: 443,
+      protocol: elbv2.ApplicationProtocol.HTTPS,
+      targetType: elbv2.TargetType.IP,
       targets: vpcEndpoint.vpcEndpointPrivateIps.map((ip) => new targets.IpTarget(ip)),
       healthCheck: {
         healthyHttpCodes: '307,405',
       },
     });
+
+    const rule = new elbv2.ApplicationListenerRule(this, 'ForwardToS3Rule', {
+      listener: this.listener,
+      priority: 1,
+      conditions: [elbv2.ListenerCondition.pathPatterns(['*'])],
+      action: elbv2.ListenerAction.forward([this.targetGroup]),
+    });
+    // The L2 construct doesn't support rule transforms yet, so set them on the L1 resource.
+    (rule.node.defaultChild as elbv2.CfnListenerRule).addPropertyOverride('Transforms', [
+      {
+        // Serve `index.html` for directory paths without changing the URL in the browser.
+        // The regex sees the query string too, so keep it after `index.html`.
+        Type: 'url-rewrite',
+        UrlRewriteConfig: {
+          Rewrites: [{ Regex: '^([^?]*)/(\\?.*)?$', Replace: '$1/index.html$2' }],
+        },
+      },
+      {
+        // Send the bucket's own host name to S3, so the bucket name can differ from the domain name.
+        Type: 'host-header-rewrite',
+        HostHeaderRewriteConfig: {
+          Rewrites: [{ Regex: '^.*$', Replace: this.bucket.bucketRegionalDomainName }],
+        },
+      },
+    ]);
 
     this.alb.connections.allowTo(vpcEndpoint, ec2.Port.tcp(443));
 
@@ -180,6 +208,6 @@ export class PrivateS3Hosting extends Construct {
         target: route53.RecordTarget.fromAlias(new route53Targets.LoadBalancerTarget(this.alb)),
         recordName: props.subDomain,
       });
-    };
+    }
   }
 }

@@ -127,6 +127,8 @@ Any object.
 | <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.alb">alb</a></code> | <code>aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationLoadBalancer</code> | The ALB to access the website. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.bucket">bucket</a></code> | <code>aws-cdk-lib.aws_s3.Bucket</code> | The S3 bucket for hosting the website. |
+| <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.listener">listener</a></code> | <code>aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationListener</code> | The ALB listener. |
+| <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.targetGroup">targetGroup</a></code> | <code>aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationTargetGroup</code> | The target group that points to the S3 interface endpoint. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.vpc">vpc</a></code> | <code>aws-cdk-lib.aws_ec2.IVpc</code> | The VPC. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3Hosting.property.hostedZone">hostedZone</a></code> | <code>aws-cdk-lib.aws_route53.IHostedZone</code> | The hosted zone for the website. |
 
@@ -165,6 +167,30 @@ public readonly bucket: Bucket;
 - *Type:* aws-cdk-lib.aws_s3.Bucket
 
 The S3 bucket for hosting the website.
+
+---
+
+##### `listener`<sup>Required</sup> <a name="listener" id="cdk-private-s3-hosting.PrivateS3Hosting.property.listener"></a>
+
+```typescript
+public readonly listener: ApplicationListener;
+```
+
+- *Type:* aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationListener
+
+The ALB listener.
+
+---
+
+##### `targetGroup`<sup>Required</sup> <a name="targetGroup" id="cdk-private-s3-hosting.PrivateS3Hosting.property.targetGroup"></a>
+
+```typescript
+public readonly targetGroup: ApplicationTargetGroup;
+```
+
+- *Type:* aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationTargetGroup
+
+The target group that points to the S3 interface endpoint.
 
 ---
 
@@ -211,26 +237,13 @@ const privateS3HostingProps: PrivateS3HostingProps = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.bucketProps">bucketProps</a></code> | <code>aws-cdk-lib.aws_s3.BucketProps</code> | The properties for the S3 bucket. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.domainName">domainName</a></code> | <code>string</code> | The domain name for the website. |
+| <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.bucketProps">bucketProps</a></code> | <code>aws-cdk-lib.aws_s3.BucketProps</code> | The properties for the S3 bucket. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.certificate">certificate</a></code> | <code>aws-cdk-lib.aws_certificatemanager.ICertificate</code> | The certificate for the website. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.enablePrivateDns">enablePrivateDns</a></code> | <code>boolean</code> | Enable private DNS for the website. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.internetFacing">internetFacing</a></code> | <code>boolean</code> | Whether the ALB is internet facing. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.subDomain">subDomain</a></code> | <code>string</code> | The sub domain for the website. |
 | <code><a href="#cdk-private-s3-hosting.PrivateS3HostingProps.property.vpc">vpc</a></code> | <code>aws-cdk-lib.aws_ec2.IVpc</code> | The VPC for the website. |
-
----
-
-##### `bucketProps`<sup>Required</sup> <a name="bucketProps" id="cdk-private-s3-hosting.PrivateS3HostingProps.property.bucketProps"></a>
-
-```typescript
-public readonly bucketProps: BucketProps;
-```
-
-- *Type:* aws-cdk-lib.aws_s3.BucketProps
-- *Default:* use default properties
-
-The properties for the S3 bucket.
 
 ---
 
@@ -244,13 +257,31 @@ public readonly domainName: string;
 
 The domain name for the website.
 
-S3 bucket name will be created with `domainName`.
-
 If `enablePrivateDns` is enabled,
-a private hosted zone also will be created for the `domainName`
-and an A record has been created from `domainName` to the ALB DNS name.".
+a private hosted zone will be created for the `domainName`
+and an A record will be created from `domainName` to the ALB DNS name.
 
-If `subDomein` is provided, these names will be `${subDomain}.${domainName}`.
+If `subDomain` is provided, the record name will be `${subDomain}.${domainName}`.
+
+The domain name is not used as the S3 bucket name.
+The ALB rewrites the Host header to the bucket's regional domain name,
+so the bucket can have any name.
+
+---
+
+##### `bucketProps`<sup>Optional</sup> <a name="bucketProps" id="cdk-private-s3-hosting.PrivateS3HostingProps.property.bucketProps"></a>
+
+```typescript
+public readonly bucketProps: BucketProps;
+```
+
+- *Type:* aws-cdk-lib.aws_s3.BucketProps
+- *Default:* use default properties with a generated bucket name
+
+The properties for the S3 bucket.
+
+Set `bucketName` here if you need a specific bucket name.
+The bucket name no longer has to match the domain name.
 
 ---
 
@@ -278,7 +309,7 @@ public readonly enablePrivateDns: boolean;
 
 Enable private DNS for the website.
 
-By eneabling this, a private hosted zone will be created for the domain name
+By enabling this, a private hosted zone will be created for the domain name
 and an alias record will be created for the ALB
 
 You can access to the alb by the `http(s)://<domainName>` from the VPC
@@ -309,11 +340,8 @@ public readonly subDomain: string;
 
 The sub domain for the website.
 
-S3 bucket name will be created with `${subDomain}.{domainName}`.
-
 If `enablePrivateDns` is enabled,
-a private hosted zone also will be created for the `domainName`
-and an A record has been created from `${subDomain}.${domainName}` to the ALB DNS name.".
+an A record will be created from `${subDomain}.${domainName}` to the ALB DNS name.
 
 ---
 

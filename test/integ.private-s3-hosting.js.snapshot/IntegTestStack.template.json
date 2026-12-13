@@ -616,7 +616,6 @@
   "PrivateS3HostingBucket30B1B338": {
    "Type": "AWS::S3::Bucket",
    "Properties": {
-    "BucketName": "cryer-nao-domain.com",
     "Tags": [
      {
       "Key": "aws-cdk:auto-delete-objects",
@@ -828,10 +827,10 @@
    "Properties": {
     "DefaultActions": [
      {
-      "TargetGroupArn": {
-       "Ref": "PrivateS3HostingAlbListenerTargetGroup38693E12"
+      "FixedResponseConfig": {
+       "StatusCode": "404"
       },
-      "Type": "forward"
+      "Type": "fixed-response"
      }
     ],
     "LoadBalancerArn": {
@@ -841,37 +840,7 @@
     "Protocol": "HTTP"
    }
   },
-  "PrivateS3HostingAlbListenerRedirectRuleF008D581": {
-   "Type": "AWS::ElasticLoadBalancingV2::ListenerRule",
-   "Properties": {
-    "Actions": [
-     {
-      "RedirectConfig": {
-       "Path": "/#{path}index.html",
-       "Port": "80",
-       "Protocol": "HTTP",
-       "StatusCode": "HTTP_302"
-      },
-      "Type": "redirect"
-     }
-    ],
-    "Conditions": [
-     {
-      "Field": "path-pattern",
-      "PathPatternConfig": {
-       "Values": [
-        "*/"
-       ]
-      }
-     }
-    ],
-    "ListenerArn": {
-     "Ref": "PrivateS3HostingAlbListenerA1E8A46E"
-    },
-    "Priority": 1
-   }
-  },
-  "PrivateS3HostingAlbListenerTargetGroup38693E12": {
+  "PrivateS3HostingTargetGroup2F339415": {
    "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
    "Properties": {
     "Matcher": {
@@ -907,6 +876,62 @@
     "VpcId": {
      "Ref": "PrivateS3HostingVpcEED45DD1"
     }
+   }
+  },
+  "PrivateS3HostingForwardToS3Rule1234B88E": {
+   "Type": "AWS::ElasticLoadBalancingV2::ListenerRule",
+   "Properties": {
+    "Actions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "PrivateS3HostingTargetGroup2F339415"
+      },
+      "Type": "forward"
+     }
+    ],
+    "Conditions": [
+     {
+      "Field": "path-pattern",
+      "PathPatternConfig": {
+       "Values": [
+        "*"
+       ]
+      }
+     }
+    ],
+    "ListenerArn": {
+     "Ref": "PrivateS3HostingAlbListenerA1E8A46E"
+    },
+    "Priority": 1,
+    "Transforms": [
+     {
+      "Type": "url-rewrite",
+      "UrlRewriteConfig": {
+       "Rewrites": [
+        {
+         "Regex": "^([^?]*)/(\\?.*)?$",
+         "Replace": "$1/index.html$2"
+        }
+       ]
+      }
+     },
+     {
+      "Type": "host-header-rewrite",
+      "HostHeaderRewriteConfig": {
+       "Rewrites": [
+        {
+         "Regex": "^.*$",
+         "Replace": {
+          "Fn::GetAtt": [
+           "PrivateS3HostingBucket30B1B338",
+           "RegionalDomainName"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "PrivateS3HostingHostedZone3CFF459C": {
