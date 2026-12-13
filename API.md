@@ -4,6 +4,8 @@
 
 ### PrivateS3Hosting <a name="PrivateS3Hosting" id="cdk-private-s3-hosting.PrivateS3Hosting"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A construct to host a private S3 website.
 
 #### Initializers <a name="Initializers" id="cdk-private-s3-hosting.PrivateS3Hosting.Initializer"></a>
