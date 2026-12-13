@@ -18,7 +18,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6513bf92fb0956821d0313fd1bd3234f3ce60b48832572d0406f90650f9b7392.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/26e8283141185716726cdaacb636b38614f32b9c8e7e6fea9784378f0ecbf40b.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -538,15 +538,17 @@
             "type": "aws:cdk:analytics:construct",
             "data": {
               "removalPolicy": "destroy",
-              "autoDeleteObjects": true,
-              "bucketName": "*"
+              "autoDeleteObjects": true
             }
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingBucket30B1B338"
+            "data": "PrivateS3HostingBucket30B1B338",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_REPLACE"
+            ]
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/Policy": [
@@ -560,7 +562,10 @@
         "/IntegTestStack/PrivateS3Hosting/Bucket/Policy/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingBucketPolicy65E317FE"
+            "data": "PrivateS3HostingBucketPolicy65E317FE",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_REPLACE"
+            ]
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Bucket/AutoDeleteObjectsCustomResource": [
@@ -660,18 +665,6 @@
           {
             "type": "aws:cdk:analytics:construct",
             "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
-          },
-          {
-            "type": "aws:cdk:analytics:method",
-            "data": "*"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/Alb/Listener/Resource": [
@@ -680,16 +673,16 @@
             "data": "PrivateS3HostingAlbListenerA1E8A46E"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/Alb/Listener/RedirectRule/Resource": [
+        "/IntegTestStack/PrivateS3Hosting/TargetGroup/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerRedirectRuleF008D581"
+            "data": "PrivateS3HostingTargetGroup2F339415"
           }
         ],
-        "/IntegTestStack/PrivateS3Hosting/Alb/Listener/TargetGroup/Resource": [
+        "/IntegTestStack/PrivateS3Hosting/ForwardToS3Rule/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "PrivateS3HostingAlbListenerTargetGroup38693E12"
+            "data": "PrivateS3HostingForwardToS3Rule1234B88E"
           }
         ],
         "/IntegTestStack/PrivateS3Hosting/HostedZone": [
@@ -946,10 +939,19 @@
             "data": "CheckBootstrapVersion"
           }
         ],
-        "CdkJsonStringify1": [
+        "PrivateS3HostingAlbListenerRedirectRuleF008D581": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "CdkJsonStringify1",
+            "data": "PrivateS3HostingAlbListenerRedirectRuleF008D581",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
+            ]
+          }
+        ],
+        "PrivateS3HostingAlbListenerTargetGroup38693E12": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PrivateS3HostingAlbListenerTargetGroup38693E12",
             "trace": [
               "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
             ]
